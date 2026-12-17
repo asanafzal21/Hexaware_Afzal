@@ -41,3 +41,13 @@ public class Task4 {
         System.out.println("Total requests: " + maxSum);
     }
 }
+
+
+
+// output
+
+
+//     Busiest 3-hour window:
+// Start hour: 9
+// End hour: 12
+// Total requests: 1800
