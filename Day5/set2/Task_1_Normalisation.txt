@@ -1,0 +1,47 @@
+TASK 1 – NORMALISATION TO 3NF / BCNF, KEYS AND ER DIAGRAM
+
+Original de-normalised sheet:
+customer, address, account_number, account_type, branch, relationship_manager, balance.
+
+Normalisation:
+1NF:
+- Store one atomic value in each cell.
+- Give each customer, branch, manager and account a unique identifier.
+- Do not keep multiple accounts in one cell.
+
+2NF:
+- Separate customer, branch, manager and account details into their own tables.
+- Account attributes such as account_type, balance and branch_id depend on the account key, not on part of a composite key.
+- A customer-account junction table is used so joint accounts and customers with multiple accounts can be represented.
+
+3NF:
+- Customer address depends on customer_id, so it is stored in CUSTOMERS.
+- Branch name/address depend on branch_id, so they are stored in BRANCHES.
+- Manager name depends on manager_id, so it is stored in RELATIONSHIP_MANAGERS.
+- Account details depend on account_id, so they are stored in ACCOUNTS.
+- This removes transitive dependencies and repeated descriptive data.
+
+BCNF:
+- In each table, every determinant is a candidate key.
+- In ACCOUNTS, account_id and account_number are candidate keys; account_number is UNIQUE.
+- In CUSTOMERS, customer_id is the candidate key.
+- In BRANCHES, branch_id is the candidate key.
+- In RELATIONSHIP_MANAGERS, manager_id is the candidate key.
+- In CUSTOMER_ACCOUNTS, (customer_id, account_id) is a composite candidate key and primary key.
+
+Candidate and composite keys:
+- ACCOUNTS candidate keys: account_id; account_number.
+- CUSTOMERS candidate key: customer_id.
+- BRANCHES candidate key: branch_id.
+- RELATIONSHIP_MANAGERS candidate key: manager_id.
+- CUSTOMER_ACCOUNTS composite candidate key / primary key: (customer_id, account_id).
+- ACCOUNTS also has a composite foreign key (branch_id, manager_id) referencing the manager's branch assignment.
+
+ER diagram:
+See Task_1_ER_Diagram.png.
+
+Assumptions:
+- An account may have one or more customers (supports joint accounts).
+- A customer may own more than one account.
+- Each relationship manager belongs to one branch.
+- Each account is assigned to a relationship manager in the same branch.
