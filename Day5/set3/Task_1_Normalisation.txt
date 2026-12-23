@@ -1,0 +1,57 @@
+TASK 1 – NORMALISATION TO 3NF
+
+Original wide sheet:
+Patient details, address, doctor, department, visit date, diagnosis,
+prescription and bill amount are stored in one row.
+
+Main problems:
+- Patient address and name are repeated for every visit.
+- Doctor and department details are repeated.
+- Updating a patient's address in many rows can cause update anomalies.
+- Inserting a patient or doctor without a visit becomes difficult.
+- Deleting the only visit may accidentally remove patient/doctor information.
+
+Assumed functional dependencies:
+1. patient_id -> patient_name, patient_address, patient_phone
+2. doctor_id -> doctor_name, department_id
+3. department_id -> department_name
+4. visit_id -> patient_id, doctor_id, visit_date, diagnosis, prescription, visit_status
+5. billing_id -> visit_id, bill_amount, payment_status
+
+Decomposition steps:
+
+Step 1 – Patient
+Move patient-specific attributes to Patient. patient_id is the primary key.
+Patient name, address and phone depend only on patient_id.
+
+Step 2 – Department
+Create Department with department_id as primary key. department_name depends
+only on department_id, not on doctor_id or visit_id.
+
+Step 3 – Doctor
+Create Doctor with doctor_id as primary key and department_id as a foreign key.
+doctor_name and department_id depend on doctor_id. Department name is not
+stored here, avoiding a transitive dependency.
+
+Step 4 – Visit
+Create Visit with visit_id as primary key. Store patient_id and doctor_id as
+foreign keys along with visit_date, diagnosis, prescription and visit_status.
+A visit connects one patient with one doctor.
+
+Step 5 – Billing
+Create Billing with billing_id as primary key and visit_id as a foreign key.
+Store bill_amount and payment_status separately. This avoids repeating billing
+details in the patient, doctor or visit records.
+
+3NF result:
+- Every table has a primary key.
+- Every non-key attribute depends on the key, the whole key, and nothing but
+  the key.
+- Department name is stored only in Department.
+- Patient details are stored only in Patient.
+- Doctor details are stored only in Doctor.
+- Visit and billing facts are stored in their respective tables.
+
+Note: The design assumes one billing record per visit in this assignment.
+The UNIQUE constraint on Billing.visit_id enforces that assumption. If a
+hospital needs multiple invoices per visit, remove that UNIQUE constraint.
