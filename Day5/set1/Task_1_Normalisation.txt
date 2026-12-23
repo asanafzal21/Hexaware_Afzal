@@ -1,0 +1,34 @@
+TASK 1 – NORMALISATION TO 3NF, ANOMALIES AND ER DIAGRAM
+
+Original spreadsheet columns:
+SKU, product_name, category, supplier_name, supplier_phone, warehouse, quantity, reorder_level.
+
+1NF:
+- Keep every field atomic (one value per cell).
+- Avoid repeating groups.
+- Identify each stock record using SKU and warehouse.
+
+2NF:
+- The stock key is (SKU, warehouse_id).
+- Quantity and reorder_level depend on the complete composite key.
+- Product name, category and supplier depend only on SKU, so separate product details into PRODUCTS.
+
+3NF:
+- Supplier phone depends on supplier_id, so store it in SUPPLIERS.
+- Category name depends on category_id, so store it in CATEGORIES.
+- Warehouse name depends on warehouse_id, so store it in WAREHOUSES.
+
+Final tables:
+- CATEGORIES(category_id PK, category_name)
+- SUPPLIERS(supplier_id PK, supplier_name, supplier_phone)
+- WAREHOUSES(warehouse_id PK, warehouse_name)
+- PRODUCTS(sku PK, product_name, category_id FK, supplier_id FK)
+- INVENTORY(sku PK/FK, warehouse_id PK/FK, quantity, reorder_level)
+
+Anomalies:
+- Insert anomaly: a supplier or warehouse cannot be stored independently without entering a product-stock row.
+- Update anomaly: changing a supplier phone requires updating every matching spreadsheet row; missing one row creates inconsistent data.
+- Delete anomaly: deleting the only product supplied by a supplier may also remove the only stored copy of the supplier's contact details.
+
+ER diagram:
+See Task_1_ER_Diagram.png.
