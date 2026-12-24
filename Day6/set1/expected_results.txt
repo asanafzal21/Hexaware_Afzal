@@ -1,0 +1,80 @@
+SET 1 – RETAIL SALES REPORTING: EXPECTED RESULTS
+The outputs below are based on sample_data.sql.
+
+TASK 1 – EIGHT REPORT QUERIES
+
+1. Top 5 products by revenue
+product_id | product_name | revenue
+101 | Laptop | 150000.00
+102 | Phone | 60000.00
+104 | Desk | 24000.00
+103 | Chair | 15000.00
+105 | Notebook | 3500.00
+
+2. Month-wise sales
+sales_month | monthly_sales
+2026-01 | 81500.00
+2026-02 | 114000.00
+2026-03 | 57000.00
+
+3. Customers with more than three orders
+Expected: Empty result set. No customer has more than three orders.
+Priya has 3 orders; Arun and Divya have 2 each.
+
+4. Average basket value per city
+city | average_basket_value
+Chennai | 36333.33
+Coimbatore | 28500.00
+Madurai | 28833.33
+
+5. Orders without payment
+order_id | customer_name | order_date | payment_status
+1002 | Arun Kumar | 2026-01-20 | NULL
+1005 | Priya S | 2026-02-15 | PENDING
+1007 | Divya R | 2026-03-01 | NULL
+
+6. Customers with no orders
+customer_id | customer_name | city
+5 | Kavin P | Chennai
+6 | Nisha V | Tirunelveli
+
+7. Product-category revenue share
+Total revenue = 252500.00
+category | category_revenue | revenue_share_percent
+Electronics | 210000.00 | 83.17
+Furniture | 39000.00 | 15.45
+Stationery | 3500.00 | 1.39
+Percentages may total 100.01 because each value is rounded to two decimals.
+
+8. Day with highest sales
+order_date | daily_sales
+2026-01-05 | 50500.00
+
+TASK 2 – STRING, DATE AND MATHEMATICAL FUNCTIONS
+The query returns one row per order with customer_id, uppercase customer name,
+customer name combined with city, formatted order date, days since order and
+order total. UPPER converts the name to uppercase; CONCAT combines name and
+city; DATE_FORMAT formats the date as DD-Mon-YYYY; DATEDIFF calculates the
+number of days from the order date to the current date; ROUND displays money
+to two decimal places. days_since_order changes according to execution date.
+
+TASK 3 – NULL BEHAVIOUR
+total_rows | non_null_amounts | sum_ignoring_null | average_ignoring_null
+5 | 4 | 1000.00 | 250.00
+COUNT(*) counts all five rows. COUNT(amount) counts only four non-NULL values.
+SUM ignores NULL and adds 100+200+300+400. AVG ignores NULL and returns 1000/4.
+
+TASK 4 – WHERE VS HAVING
+Expected result:
+customer_id | customer_name | order_count
+1 | Arun Kumar | 2
+2 | Priya S | 3
+4 | Divya R | 2
+WHERE filters individual order rows by date before GROUP BY. HAVING filters
+the grouped customer results after aggregation, retaining groups with more
+than one order.
+
+ASSUMPTIONS
+Revenue = quantity * unit_price. Basket value is each order's total, averaged
+across orders in a city. Payment status is stored in orders; NULL or any
+non-PAID value is treated as unpaid. Sample data is fictional.
